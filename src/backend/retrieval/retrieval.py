@@ -5,6 +5,8 @@ from typing import Any
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
+from .search import search_passages
+
 
 class PassageIndex:
     def __init__(self, path: Path) -> None:
@@ -38,7 +40,4 @@ class PassageIndex:
             )
 
     def search(self, query: str, top_k: int) -> list[dict[str, Any]]:
-        query_vector = self.model.encode_query(query, normalize_embeddings=True)
-        scores = np.clip(self.vectors @ query_vector, -1.0, 1.0)
-        matches = np.argsort(-scores, kind="stable")[:top_k]
-        return [{**self.records[i], "score": float(scores[i])} for i in matches]
+        return search_passages(self.records, self.vectors, self.model, query, top_k)

@@ -4,6 +4,7 @@ from time import perf_counter
 
 from sentence_transformers import SentenceTransformer
 
+# fix this
 if __package__:
     from .chunking import build_records
     from .corpus import DATASET_ID, load_corpus

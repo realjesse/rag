@@ -237,3 +237,6 @@ override.tf.json
 .terraformrc
 terraform.rc
 *tfplan*
+
+index_records.jsonl
+index_records_cpu.jsonl
