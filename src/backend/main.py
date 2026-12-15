@@ -15,11 +15,6 @@ DEFAULT_INDEX_PATH = Path(__file__).parent / "indexing" / "data" / "index_record
 index_lock = Lock()
 
 
-class GenerateRequest(BaseModel):
-    question: str = Field(min_length=1)
-    top_k: int = Field(default=5, ge=1, le=100)
-
-
 @cache
 def load_index() -> PassageIndex:
     return PassageIndex(Path(os.getenv("RAG_INDEX_PATH", str(DEFAULT_INDEX_PATH))))
@@ -53,12 +48,15 @@ def retrieve(
 
 
 @app.post("/generate")
-def generate(request: GenerateRequest):
-    question = request.question.strip()
+def generate(
+        question: str = Field(min_length=1),
+        top_k: int = Field(default=5, ge=1, le=100)
+):
+    question = question.strip()
     if not question:
         raise HTTPException(status_code=422, detail="Question must contain text.")
 
-    sources = retrieve_passages(question, request.top_k)
+    sources = retrieve_passages(question, top_k)
     try:
         answer = generate_answer(question, sources)
     except GenerationError as exc:
