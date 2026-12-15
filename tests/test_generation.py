@@ -14,7 +14,7 @@ class GenerationTests(unittest.TestCase):
         {"LLAMA_CPP_BASE_URL": "http://localhost:9000/v1/", "LLAMA_CPP_MODEL": "local"},
         clear=True,
     )
-    @patch("backend.generation.httpx.post")
+    @patch("backend.generation.llama_cpp.httpx.post")
     def test_local_chat(self, post):
         post.return_value.json.return_value = {
             "choices": [{"message": {"content": " Paris [1] "}}]
@@ -31,7 +31,7 @@ class GenerationTests(unittest.TestCase):
             {"question": "Capital?", "passages": [{"number": 1, "text": "Paris"}]},
         )
 
-    @patch("backend.generation.httpx.post")
+    @patch("backend.generation.llama_cpp.httpx.post")
     def test_server_errors(self, post):
         post.return_value.json.return_value = {"choices": []}
         with self.assertRaises(GenerationError):

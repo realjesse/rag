@@ -4,8 +4,7 @@ from pathlib import Path
 from threading import Lock
 from typing import Annotated, Any
 
-from fastapi import FastAPI, HTTPException, Query
-from pydantic import BaseModel, Field
+from fastapi import Body, FastAPI, HTTPException, Query
 
 from backend.generation import GenerationError, generate_answer
 from backend.retrieval.retrieval import PassageIndex
@@ -49,8 +48,8 @@ def retrieve(
 
 @app.post("/generate")
 def generate(
-        question: str = Field(min_length=1),
-        top_k: int = Field(default=5, ge=1, le=100)
+    question: Annotated[str, Body(min_length=1)],
+    top_k: Annotated[int, Body(ge=1, le=100)] = 5,
 ):
     question = question.strip()
     if not question:
