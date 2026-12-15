@@ -4,17 +4,13 @@ from time import perf_counter
 
 from sentence_transformers import SentenceTransformer
 
-# fix this
-if __package__:
-    from .chunking import build_records
-    from .corpus import DATASET_ID, load_corpus
-    from .embeddings import encode_records
-    from .jsonl_writer import write_jsonl
-else:
-    from chunking import build_records
-    from corpus import DATASET_ID, load_corpus
-    from embeddings import encode_records
-    from jsonl_writer import write_jsonl
+from backend.indexing import (
+    DATASET_ID,
+    build_records,
+    encode_records,
+    load_corpus,
+    write_jsonl,
+)
 
 MODEL_ID = "Qwen/Qwen3-Embedding-0.6B"
 

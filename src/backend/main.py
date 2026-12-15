@@ -7,7 +7,7 @@ from typing import Annotated, Any
 from fastapi import Body, FastAPI, HTTPException, Query
 
 from backend.generation import GenerationError, generate_answer
-from backend.retrieval.retrieval import PassageIndex
+from backend.retrieval import PassageIndex
 
 app = FastAPI()
 DEFAULT_INDEX_PATH = Path(__file__).parent / "indexing" / "data" / "index_records.jsonl"
